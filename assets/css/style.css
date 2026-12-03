@@ -1646,3 +1646,11 @@ main .type-grid+p:not([class]){margin-top:32px}
 .footer-bairros__hubs{display:flex;flex-wrap:wrap;gap:0 24px}
 .footer-col--voce .footer-cidades ul{grid-template-columns:1fr}   /* D-12: cada cidade é uma coluna; a lista dentro dela não se divide de novo */
 @media (max-width:767px){.bairro-card__foto.media--4x3{aspect-ratio:16/9}}
+
+/* ---------- C-37: Information Gain por bairro (lista editorial, não cards) ---------- */
+.ig-lista{margin:0;display:grid}
+.ig-lista>div{display:grid;gap:4px;padding:18px 0;border-top:1px solid var(--border)}
+.ig-lista>div:last-child{border-bottom:1px solid var(--border)}
+.ig-lista dt{font-weight:800;color:var(--text);font-size:1.0625rem}
+.ig-lista dd{margin:0;color:var(--text-body);max-width:72ch}
+@media (min-width:768px){.ig-lista>div{grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:baseline}}

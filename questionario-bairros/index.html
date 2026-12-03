@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bairros e condomínios | Agnaldo Higienização</title>
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Manrope';src:url('../assets/fonts/manrope-latin-var.woff2') format('woff2');font-weight:400 800;font-display:swap}
+:root{--petroleo:#0A3B49;--petroleo-fundo:#062E3A;--link:#14607A;--aqua:#7CE0D3;--aqua-suave:#CFF3EC;--nevoa:#EEF6F8;--texto:#4C616A;--borda:#C9DCE1;--branco:#FCFEFE;--erro:#A3261F}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:var(--texto);background:var(--nevoa);line-height:1.6;font-size:17px}
+a{color:var(--link)}
+.topo{background:var(--petroleo-fundo);color:var(--branco);padding:28px 16px 36px}
+.topo__in,.conteudo{max-width:760px;margin:0 auto}
+.topo img{height:36px;width:auto;display:block;margin-bottom:24px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 12px;color:var(--branco);font-weight:800;text-wrap:balance}
+.topo p{margin:0 0 10px;color:#D9EEF1;max-width:62ch}
+.progresso{margin-top:18px;font-weight:700;color:var(--aqua)}
+.conteudo{padding:24px 16px 64px}
+fieldset{border:0;background:var(--branco);border-radius:18px;padding:24px 20px;margin:0 0 20px;box-shadow:0 1px 2px rgba(6,46,58,.06),0 8px 24px rgba(6,46,58,.05)}
+legend{float:left;width:100%;padding:0;font-size:22px;font-weight:800;color:var(--petroleo);line-height:1.25;margin:0 0 6px}
+legend+*{clear:left}
+.intro{margin:0 0 18px;font-size:15px}
+.q{margin:0 0 20px}
+.q:last-child{margin-bottom:0}
+.q>label,.q>.rot{display:block;font-weight:700;color:var(--petroleo);margin-bottom:6px;font-size:16px}
+.dica{display:block;font-size:14px;margin:-2px 0 8px;color:var(--texto)}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--petroleo);background:#FAFDFD;border:1.5px solid var(--borda);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.op input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+.ops{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:600px){.ops--2{grid-template-columns:1fr 1fr}}
+.op{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1.5px solid var(--borda);border-radius:12px;cursor:pointer;background:#FAFDFD;color:var(--petroleo)}
+.op input{width:20px;height:20px;accent-color:var(--link);flex:none;margin:0}
+.op:has(input:checked){border-color:var(--link);background:var(--aqua-suave)}
+.tabela{display:grid;gap:10px}
+.linha{display:grid;grid-template-columns:1fr;gap:6px;align-items:center}
+@media(min-width:600px){.linha{grid-template-columns:1fr 220px}}
+.linha span{font-weight:600;color:var(--petroleo)}
+.dep{border-top:1px solid var(--borda);padding-top:16px;margin-top:16px}
+.acoes{background:var(--petroleo);color:var(--branco);border-radius:18px;padding:24px 20px}
+.acoes h2{color:var(--branco);margin:0 0 8px;font-size:22px}
+.acoes p{color:#D9EEF1;margin:0 0 16px}
+.botoes{display:grid;gap:10px}
+@media(min-width:600px){.botoes{grid-template-columns:1fr 1fr 1fr}}
+button{font:inherit;font-weight:700;font-size:16px;min-height:48px;border-radius:999px;border:2px solid var(--aqua);padding:10px 18px;cursor:pointer;background:transparent;color:var(--branco);transition:background .2s ease,color .2s ease}
+button.primario{background:var(--aqua);color:var(--petroleo-fundo)}
+button:hover{background:var(--aqua-suave);color:var(--petroleo-fundo);border-color:var(--aqua-suave)}
+.aviso{min-height:1.6em;margin-top:12px;font-weight:700;color:var(--aqua)}
+.salvo{font-size:14px;color:#D9EEF1;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+details.bairro{background:var(--branco);border-radius:18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(6,46,58,.06),0 8px 24px rgba(6,46,58,.05)}
+details.bairro>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 20px;font-weight:800;font-size:18px;color:var(--petroleo);border-radius:18px}
+details.bairro>summary::-webkit-details-marker{display:none}
+details.bairro>summary small{font-weight:600;font-size:14px;color:var(--texto)}
+details.bairro>summary .seta{flex:none;width:22px;height:22px;color:var(--link);transition:transform .2s ease}
+details.bairro[open]>summary .seta{transform:rotate(180deg)}
+details.bairro>summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+details.bairro fieldset{box-shadow:none;margin:0;padding-top:4px}
+details.bairro legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.parte{font-size:24px;font-weight:800;line-height:1.2;color:var(--petroleo);margin:32px 0 8px;text-wrap:balance}
+.parte+p{margin:0 0 18px}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo__in">
+    <img src="../assets/marca/logo-branca.svg" alt="Agnaldo Higienização" width="220" height="36">
+    <h1>Bairros e condomínios que vocês atendem</h1>
+    <p>Estas respostas montam a parte de cada página de bairro que nenhum concorrente tem: quanto tempo vocês levam até lá, quais condomínios já atenderam e o que mais aparece nas peças de cada bairro.</p>
+    <p>Só entra no site o que vocês responderem. Responda o que souber; o resto pode ficar em branco. As respostas ficam guardadas neste aparelho enquanto você preenche, e no fim da página você envia tudo pelo WhatsApp.</p>
+    <p class="progresso" id="progresso" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="conteudo">
+<form id="q" autocomplete="on" novalidate>
+
+<h2 class="parte">Parte 1. Bairros e condomínios</h2>
+<p>Primeiro, onde vocês mais atendem. As páginas de bairro do site vão seguir esta lista.</p>
+<fieldset>
+  <legend>1. Onde vocês mais atendem</legend>
+  <div class="q"><span class="rot" id="r-freq">Destes bairros e condomínios, quais vocês atendem com frequência?</span>
+    <div class="ops ops--2" role="group" aria-labelledby="r-freq">
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Jardim das Américas (Cuiabá)"><span>Jardim das Américas <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Duque de Caxias (Cuiabá)"><span>Duque de Caxias <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Goiabeiras (Cuiabá)"><span>Goiabeiras <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Santa Rosa (Cuiabá)"><span>Santa Rosa <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Bosque da Saúde (Cuiabá)"><span>Bosque da Saúde <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Jardim Itália (Cuiabá)"><span>Jardim Itália <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Cristo Rei (Várzea Grande)"><span>Cristo Rei <small>(Várzea Grande)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Jardim Glória (Várzea Grande)"><span>Jardim Glória <small>(Várzea Grande)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Parque do Lago (Várzea Grande)"><span>Parque do Lago <small>(Várzea Grande)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Costa Verde (Várzea Grande)"><span>Costa Verde <small>(Várzea Grande)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Condomínio Belvedere 2 (Cuiabá)"><span>Condomínio Belvedere 2 <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Condomínio Villagio do Bosque (Cuiabá)"><span>Condomínio Villagio do Bosque <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="Bairros com atendimento frequente" value="Brasil Beach Home Resort (Cuiabá)"><span>Brasil Beach Home Resort <small>(Cuiabá)</small></span></label>
+    </div></div>
+  <div class="q"><label for="g-01">Quais outros bairros e condomínios de Cuiabá e de Várzea Grande vocês mais atendem? Escreva em ordem, do que mais atende para o que menos atende.</label><span class="dica">Alphaville, Belvedere, Florais e outros, se for o caso.</span><textarea id="g-01" name="G-01 Bairros e condomínios mais atendidos"></textarea></div>
+  <div class="q"><label for="g-12">Autorizam usar no site as fotos e vídeos do Instagram e citar o nome dos condomínios onde atenderam, sem expor o morador?</label><input type="text" id="g-12" name="G-12 Autorização de fotos e nomes de condomínio"></div>
+</fieldset>
+<h2 class="parte">Parte 2. Como vocês trabalham</h2>
+<p>Uma resposta só, que vale para todos os bairros.</p>
+<fieldset>
+  <legend>2. Como vocês trabalham</legend>
+  <div class="q"><label for="g-02">De onde a equipe sai para os atendimentos?</label><span class="dica">Endereço da base ou do galpão.</span><input type="text" id="g-02" name="G-02 De onde a equipe sai para os atendimentos?"></div>
+  <div class="q"><label for="g-03">Quantas equipes ou carros atendem ao mesmo tempo?</label><input type="text" id="g-03" name="G-03 Quantas equipes ou carros atendem ao mesmo tempo?"></div>
+  <div class="q"><label for="g-04">Vocês cobram taxa de deslocamento? Muda por bairro ou por cidade? E para retirar e entregar tapete e cortina?</label><textarea id="g-04" name="G-04 Vocês cobram taxa de deslocamento? Muda por bairro ou por cidade? E para retirar e entregar tapete e cortina?"></textarea></div>
+  <div class="q"><label for="g-05">Atendem à noite ou no fim de semana?</label><span class="dica">Por exemplo, escritórios e quem trabalha fora o dia todo.</span><input type="text" id="g-05" name="G-05 Atendem à noite ou no fim de semana?"></div>
+  <div class="q"><label for="g-06">Quais tecidos e peças delicadas vocês já limpam? Algum vocês recusam?</label><span class="dica">Linho, seda, veludo, bouclê, couro natural, suede, tapete persa ou importado, cortina de linho com forro.</span><textarea id="g-06" name="G-06 Quais tecidos e peças delicadas vocês já limpam? Algum vocês recusam?"></textarea></div>
+  <div class="q"><label for="g-07">Fazem impermeabilização de sofá, poltrona ou tapete?</label><input type="text" id="g-07" name="G-07 Fazem impermeabilização de sofá, poltrona ou tapete?"></div>
+  <div class="q"><label for="g-08">A máquina faz barulho? Quanto tempo leva um sofá de 3 lugares, do começo ao fim?</label><input type="text" id="g-08" name="G-08 A máquina faz barulho? Quanto tempo leva um sofá de 3 lugares, do começo ao fim?"></div>
+  <div class="q"><label for="g-09">Quanto tempo o sofá e o colchão demoram para secar na seca (junho a setembro) e nas chuvas?</label><textarea id="g-09" name="G-09 Quanto tempo o sofá e o colchão demoram para secar na seca (junho a setembro) e nas chuvas?"></textarea></div>
+  <div class="q"><label for="g-10">Como funciona a retirada e a devolução de tapete grande, cortina pesada e persiana em apartamento? Quem desmonta e reinstala? Em quantos dias volta?</label><textarea id="g-10" name="G-10 Como funciona a retirada e a devolução de tapete grande, cortina pesada e persiana em apartamento? Quem desmonta e reinstala? Em quantos dias volta?"></textarea></div>
+  <div class="q"><label for="g-11">Vocês têm registro dos atendimentos (planilha, agenda, notas fiscais, conversas) que permita contar quantos serviços fizeram em cada bairro nos últimos 12 meses?</label><input type="text" id="g-11" name="G-11 Vocês têm registro dos atendimentos (planilha, agenda, notas fiscais, conversas) que permita contar quantos serviços fizeram em cada bairro nos últimos 12 meses?"></div>
+</fieldset>
+<h2 class="parte">Parte 3. Bairro por bairro</h2>
+<p>Abra cada bairro que vocês atendem e responda o que souber. Pode pular os que não atendem. Se preferir, mande um áudio por bairro no WhatsApp seguindo estas perguntas.</p>
+<details class="bairro">
+  <summary><span>Jardim das Américas <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>3. Jardim das Américas (Cuiabá)</legend>
+  <div class="q"><label for="jardim-das-americas-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="jardim-das-americas-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="jardim-das-americas-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="jardim-das-americas-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="jardim-das-americas-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="jardim-das-americas-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="jardim-das-americas-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="jardim-das-americas-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="jardim-das-americas-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="jardim-das-americas-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="jardim-das-americas-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="jardim-das-americas-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="jardim-das-americas-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="jardim-das-americas-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="jardim-das-americas-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="jardim-das-americas-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="jardim-das-americas-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="jardim-das-americas-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="jardim-das-americas-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="jardim-das-americas-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="jardim-das-americas-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="jardim-das-americas-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Duque de Caxias <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>4. Duque de Caxias (Cuiabá)</legend>
+  <div class="q"><label for="duque-de-caxias-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="duque-de-caxias-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="duque-de-caxias-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="duque-de-caxias-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="duque-de-caxias-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="duque-de-caxias-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="duque-de-caxias-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="duque-de-caxias-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="duque-de-caxias-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="duque-de-caxias-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="duque-de-caxias-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="duque-de-caxias-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="duque-de-caxias-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="duque-de-caxias-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="duque-de-caxias-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="duque-de-caxias-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="duque-de-caxias-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="duque-de-caxias-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="duque-de-caxias-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="duque-de-caxias-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="duque-de-caxias-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="duque-de-caxias-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Goiabeiras <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>5. Goiabeiras (Cuiabá)</legend>
+  <div class="q"><label for="goiabeiras-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="goiabeiras-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="goiabeiras-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="goiabeiras-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="goiabeiras-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="goiabeiras-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="goiabeiras-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="goiabeiras-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="goiabeiras-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="goiabeiras-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="goiabeiras-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="goiabeiras-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="goiabeiras-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="goiabeiras-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="goiabeiras-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="goiabeiras-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="goiabeiras-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="goiabeiras-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="goiabeiras-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="goiabeiras-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="goiabeiras-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="goiabeiras-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Santa Rosa <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>6. Santa Rosa (Cuiabá)</legend>
+  <div class="q"><label for="santa-rosa-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="santa-rosa-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="santa-rosa-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="santa-rosa-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="santa-rosa-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="santa-rosa-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="santa-rosa-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="santa-rosa-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="santa-rosa-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="santa-rosa-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="santa-rosa-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="santa-rosa-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="santa-rosa-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="santa-rosa-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="santa-rosa-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="santa-rosa-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="santa-rosa-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="santa-rosa-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="santa-rosa-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="santa-rosa-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="santa-rosa-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="santa-rosa-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Bosque da Saúde <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>7. Bosque da Saúde (Cuiabá)</legend>
+  <div class="q"><label for="bosque-da-saude-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="bosque-da-saude-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="bosque-da-saude-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="bosque-da-saude-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="bosque-da-saude-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="bosque-da-saude-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="bosque-da-saude-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="bosque-da-saude-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="bosque-da-saude-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="bosque-da-saude-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="bosque-da-saude-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="bosque-da-saude-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="bosque-da-saude-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="bosque-da-saude-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="bosque-da-saude-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="bosque-da-saude-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="bosque-da-saude-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="bosque-da-saude-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="bosque-da-saude-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="bosque-da-saude-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="bosque-da-saude-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="bosque-da-saude-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Jardim Itália <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>8. Jardim Itália (Cuiabá)</legend>
+  <div class="q"><label for="jardim-italia-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="jardim-italia-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="jardim-italia-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="jardim-italia-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="jardim-italia-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="jardim-italia-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="jardim-italia-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="jardim-italia-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="jardim-italia-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="jardim-italia-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="jardim-italia-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="jardim-italia-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="jardim-italia-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="jardim-italia-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="jardim-italia-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="jardim-italia-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="jardim-italia-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="jardim-italia-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="jardim-italia-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="jardim-italia-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="jardim-italia-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="jardim-italia-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Cristo Rei <small>Várzea Grande</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>9. Cristo Rei (Várzea Grande)</legend>
+  <div class="q"><label for="cristo-rei-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="cristo-rei-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="cristo-rei-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="cristo-rei-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="cristo-rei-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="cristo-rei-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="cristo-rei-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="cristo-rei-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="cristo-rei-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="cristo-rei-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="cristo-rei-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="cristo-rei-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="cristo-rei-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="cristo-rei-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="cristo-rei-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="cristo-rei-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="cristo-rei-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="cristo-rei-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="cristo-rei-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="cristo-rei-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="cristo-rei-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="cristo-rei-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Jardim Glória <small>Várzea Grande</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>10. Jardim Glória (Várzea Grande)</legend>
+  <div class="q"><label for="jardim-gloria-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="jardim-gloria-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="jardim-gloria-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="jardim-gloria-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="jardim-gloria-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="jardim-gloria-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="jardim-gloria-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="jardim-gloria-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="jardim-gloria-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="jardim-gloria-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="jardim-gloria-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="jardim-gloria-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="jardim-gloria-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="jardim-gloria-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="jardim-gloria-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="jardim-gloria-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="jardim-gloria-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="jardim-gloria-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="jardim-gloria-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="jardim-gloria-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="jardim-gloria-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="jardim-gloria-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Parque do Lago <small>Várzea Grande</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>11. Parque do Lago (Várzea Grande)</legend>
+  <div class="q"><label for="parque-do-lago-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="parque-do-lago-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="parque-do-lago-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="parque-do-lago-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="parque-do-lago-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="parque-do-lago-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="parque-do-lago-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="parque-do-lago-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="parque-do-lago-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="parque-do-lago-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="parque-do-lago-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="parque-do-lago-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="parque-do-lago-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="parque-do-lago-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="parque-do-lago-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="parque-do-lago-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="parque-do-lago-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="parque-do-lago-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="parque-do-lago-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="parque-do-lago-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="parque-do-lago-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="parque-do-lago-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Costa Verde <small>Várzea Grande</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>12. Costa Verde (Várzea Grande)</legend>
+  <div class="q"><label for="costa-verde-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="costa-verde-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="costa-verde-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="costa-verde-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="costa-verde-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="costa-verde-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="costa-verde-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="costa-verde-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="costa-verde-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="costa-verde-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="costa-verde-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="costa-verde-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="costa-verde-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="costa-verde-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="costa-verde-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="costa-verde-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="costa-verde-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="costa-verde-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="costa-verde-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="costa-verde-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="costa-verde-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="costa-verde-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Condomínio Belvedere 2 <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>13. Condomínio Belvedere 2 (Cuiabá)</legend>
+  <div class="q"><label for="belvedere-2-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="belvedere-2-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="belvedere-2-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="belvedere-2-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="belvedere-2-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="belvedere-2-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="belvedere-2-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="belvedere-2-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="belvedere-2-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="belvedere-2-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="belvedere-2-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="belvedere-2-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="belvedere-2-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="belvedere-2-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="belvedere-2-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="belvedere-2-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="belvedere-2-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="belvedere-2-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="belvedere-2-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="belvedere-2-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="belvedere-2-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="belvedere-2-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Condomínio Villagio do Bosque <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>14. Condomínio Villagio do Bosque (Cuiabá)</legend>
+  <div class="q"><label for="villagio-do-bosque-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="villagio-do-bosque-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="villagio-do-bosque-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="villagio-do-bosque-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="villagio-do-bosque-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="villagio-do-bosque-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="villagio-do-bosque-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="villagio-do-bosque-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="villagio-do-bosque-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="villagio-do-bosque-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="villagio-do-bosque-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="villagio-do-bosque-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="villagio-do-bosque-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="villagio-do-bosque-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="villagio-do-bosque-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="villagio-do-bosque-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="villagio-do-bosque-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="villagio-do-bosque-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="villagio-do-bosque-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="villagio-do-bosque-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="villagio-do-bosque-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="villagio-do-bosque-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Brasil Beach Home Resort <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>15. Brasil Beach Home Resort (Cuiabá)</legend>
+  <div class="q"><label for="brasil-beach-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="brasil-beach-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="brasil-beach-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="brasil-beach-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="brasil-beach-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="brasil-beach-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="brasil-beach-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="brasil-beach-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="brasil-beach-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="brasil-beach-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="brasil-beach-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="brasil-beach-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="brasil-beach-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="brasil-beach-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="brasil-beach-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="brasil-beach-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="brasil-beach-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="brasil-beach-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="brasil-beach-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="brasil-beach-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="brasil-beach-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="brasil-beach-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Outro bairro ou condomínio <small>escreva o nome</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>16. Outro bairro ou condomínio</legend>
+  <div class="q"><label for="outro-1-nome">Nome do bairro ou condomínio e a cidade</label><input type="text" id="outro-1-nome" name="Nome do bairro ou condomínio"></div>
+  <div class="q"><label for="outro-1-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="outro-1-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="outro-1-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="outro-1-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="outro-1-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="outro-1-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="outro-1-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="outro-1-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="outro-1-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="outro-1-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="outro-1-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="outro-1-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="outro-1-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="outro-1-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="outro-1-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="outro-1-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="outro-1-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="outro-1-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="outro-1-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="outro-1-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="outro-1-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="outro-1-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Outro bairro ou condomínio <small>escreva o nome</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>17. Outro bairro ou condomínio</legend>
+  <div class="q"><label for="outro-2-nome">Nome do bairro ou condomínio e a cidade</label><input type="text" id="outro-2-nome" name="Nome do bairro ou condomínio"></div>
+  <div class="q"><label for="outro-2-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="outro-2-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="outro-2-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="outro-2-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="outro-2-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="outro-2-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="outro-2-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="outro-2-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="outro-2-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="outro-2-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="outro-2-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="outro-2-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="outro-2-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="outro-2-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="outro-2-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="outro-2-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="outro-2-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="outro-2-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="outro-2-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="outro-2-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="outro-2-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="outro-2-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+<details class="bairro">
+  <summary><span>Outro bairro ou condomínio <small>escreva o nome</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>18. Outro bairro ou condomínio</legend>
+  <div class="q"><label for="outro-3-nome">Nome do bairro ou condomínio e a cidade</label><input type="text" id="outro-3-nome" name="Nome do bairro ou condomínio"></div>
+  <div class="q"><label for="outro-3-b-01">Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="outro-3-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro? Qual caminho costuma fazer?"></div>
+  <div class="q"><label for="outro-3-b-02">Tem dia da semana em que vocês costumam estar neste bairro?</label><input type="text" id="outro-3-b-02" name="B-02 Tem dia da semana em que vocês costumam estar neste bairro?"></div>
+  <div class="q"><label for="outro-3-b-03">Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?</label><span class="dica">Sem nome de morador.</span><textarea id="outro-3-b-03" name="B-03 Quais condomínios e prédios deste bairro vocês já atenderam? Podemos citar o nome no site?"></textarea></div>
+  <div class="q"><label for="outro-3-b-04">Quais regras desses condomínios vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço, onde ligar a máquina, horário de silêncio.</span><textarea id="outro-3-b-04" name="B-04 Quais regras desses condomínios vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="outro-3-b-05">Como são os imóveis deste bairro?</label><span class="dica">Casa ou apartamento, padrão (médio, alto, luxo), muito pet, muita criança, escritório em casa.</span><input type="text" id="outro-3-b-05" name="B-05 Como são os imóveis deste bairro?"></div>
+  <div class="q"><label for="outro-3-b-06">O que vocês mais encontram nas peças deste bairro?</label><span class="dica">Poeira de obra ou de rua sem asfalto, fuligem de avenida, mofo e umidade, pelo e xixi de pet, manchas de uso.</span><textarea id="outro-3-b-06" name="B-06 O que vocês mais encontram nas peças deste bairro?"></textarea></div>
+  <div class="q"><label for="outro-3-b-07">Qual serviço é o mais pedido neste bairro?</label><span class="dica">Se souber, mais ou menos que parte dos pedidos.</span><input type="text" id="outro-3-b-07" name="B-07 Qual serviço é o mais pedido neste bairro?"></div>
+  <div class="q"><label for="outro-3-b-08">Quantos atendimentos fizeram neste bairro nos últimos 12 meses?</label><span class="dica">Só se tiver registro. Se não tiver, deixe em branco.</span><input type="text" id="outro-3-b-08" name="B-08 Quantos atendimentos fizeram neste bairro nos últimos 12 meses?"></div>
+  <div class="q"><label for="outro-3-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente.</span><textarea id="outro-3-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  <div class="q"><label for="outro-3-b-10">Tem fotos de antes e depois ou vídeo feitos neste bairro?</label><span class="dica">Mande os arquivos pelo WhatsApp ou diga o link do post.</span><input type="text" id="outro-3-b-10" name="B-10 Tem fotos de antes e depois ou vídeo feitos neste bairro?"></div>
+  <div class="q"><label for="outro-3-b-11">Tem avaliação de cliente deste bairro no Google ou print autorizado?</label><span class="dica">Mande o link ou o print pelo WhatsApp.</span><input type="text" id="outro-3-b-11" name="B-11 Tem avaliação de cliente deste bairro no Google ou print autorizado?"></div>
+  </fieldset>
+</details>
+
+<section class="acoes" aria-labelledby="t-enviar">
+  <h2 id="t-enviar">Enviar as respostas</h2>
+  <p>O botão do WhatsApp abre uma mensagem pronta com tudo o que você respondeu. Escolha a conversa de quem está fazendo o seu site e toque em enviar. Se a mensagem ficar grande demais, use "Copiar respostas" e cole na conversa.</p>
+  <div class="botoes">
+    <button type="button" class="primario" id="b-wa">Enviar respostas pelo WhatsApp</button>
+    <button type="button" id="b-copiar">Copiar respostas</button>
+    <button type="button" id="b-baixar">Baixar respostas em arquivo</button>
+  </div>
+  <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+  <p class="salvo">Suas respostas ficam salvas neste navegador até você enviar.</p>
+</section>
+
+</form>
+</main>
+
+<script>
+(function () {
+  var CHAVE = "agnaldo-questionario-bairros-v1";
+  var form = document.getElementById("q");
+  var aviso = document.getElementById("aviso");
+  var prog = document.getElementById("progresso");
+  var campos = form.querySelectorAll("input, textarea, select");
+
+  function salvar() {
+    var d = {};
+    campos.forEach(function (c, i) {
+      if (c.type === "checkbox" || c.type === "radio") d[i] = c.checked;
+      else d[i] = c.value;
+    });
+    try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch (e) {}
+    progresso();
+  }
+  function carregar() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) {}
+    if (!d) return;
+    campos.forEach(function (c, i) {
+      if (!(i in d)) return;
+      if (c.type === "checkbox" || c.type === "radio") c.checked = !!d[i];
+      else c.value = d[i];
+    });
+  }
+  function respostas() {
+    var linhas = ["Bairros e condomínios - Agnaldo Higienização", ""];
+    form.querySelectorAll("fieldset").forEach(function (fs) {
+      var bloco = [];
+      var vistos = {};
+      fs.querySelectorAll("input, textarea, select").forEach(function (c) {
+        var nome = c.name;
+        if (!nome || vistos[nome]) return;
+        var valor;
+        if (c.type === "checkbox" || c.type === "radio") {
+          vistos[nome] = true;
+          var sel = [];
+          fs.querySelectorAll('[name="' + nome + '"]').forEach(function (x) { if (x.checked) sel.push(x.value); });
+          valor = sel.join("; ");
+        } else {
+          valor = c.value.trim();
+        }
+        if (valor) bloco.push(nome + ": " + valor);
+      });
+      if (bloco.length) {
+        linhas.push("== " + fs.querySelector("legend").textContent + " ==");
+        linhas = linhas.concat(bloco);
+        linhas.push("");
+      }
+    });
+    return linhas.join("\n").trim();
+  }
+  function progresso() {
+    var total = 0, feitos = 0;
+    form.querySelectorAll("fieldset").forEach(function (fs) {
+      total++;
+      var tem = false;
+      fs.querySelectorAll("input, textarea, select").forEach(function (c) {
+        if ((c.type === "checkbox" || c.type === "radio") ? c.checked : c.value.trim()) tem = true;
+      });
+      if (tem) feitos++;
+    });
+    prog.textContent = feitos + " de " + total + " blocos com resposta";
+  }
+  function avisar(t) { aviso.textContent = t; }
+
+  carregar();
+  progresso();
+  form.addEventListener("input", salvar);
+  form.addEventListener("change", salvar);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  document.getElementById("b-wa").addEventListener("click", function () {
+    var t = respostas();
+    if (t.split("\n").length < 3) { avisar("Responda pelo menos uma pergunta antes de enviar."); return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener");
+    avisar("Abrimos o WhatsApp com as respostas. Escolha a conversa e envie.");
+  });
+  document.getElementById("b-copiar").addEventListener("click", function () {
+    var t = respostas();
+    var ok = function () { avisar("Respostas copiadas. Cole na conversa do WhatsApp ou num e-mail."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(ok, function () { avisar("Não foi possível copiar. Use o botão de baixar o arquivo."); });
+    } else {
+      var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { avisar("Não foi possível copiar. Use o botão de baixar o arquivo."); }
+      document.body.removeChild(a);
+    }
+  });
+  document.getElementById("b-baixar").addEventListener("click", function () {
+    var blob = new Blob([respostas()], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "respostas-bairros-agnaldo-higienizacao.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    avisar("Arquivo baixado. Envie pelo WhatsApp junto com as fotos.");
+  });
+})();
+</script>
+</body>
+</html>
