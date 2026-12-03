@@ -52,15 +52,43 @@ button:hover{background:var(--aqua-suave);color:var(--petroleo-fundo);border-col
 .aviso{min-height:1.6em;margin-top:12px;font-weight:700;color:var(--aqua)}
 .salvo{font-size:14px;color:#D9EEF1;margin-top:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.parte{font-size:24px;font-weight:800;line-height:1.2;color:var(--petroleo);margin:32px 0 8px;text-wrap:balance}
+.parte+p{margin:0 0 18px}
+details.bairro{background:var(--branco);border-radius:18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(6,46,58,.06),0 8px 24px rgba(6,46,58,.05)}
+details.bairro>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 20px;font-weight:800;font-size:18px;color:var(--petroleo);border-radius:18px}
+details.bairro>summary::-webkit-details-marker{display:none}
+details.bairro>summary small{font-weight:600;font-size:14px;color:var(--texto)}
+details.bairro>summary .seta{flex:none;width:22px;height:22px;color:var(--link);transition:transform .2s ease}
+details.bairro[open]>summary .seta{transform:rotate(180deg)}
+details.bairro>summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+details.bairro fieldset{box-shadow:none;margin:0;padding-top:4px}
+details.bairro legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sem-bairro{background:var(--branco);border-radius:18px;padding:18px 20px;margin:0 0 14px}
+.audio{border:1.5px dashed var(--borda);border-radius:14px;padding:14px 16px;margin:0 0 22px;background:#F6FBFC}
+.audio__texto{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--petroleo)}
+.audio__botoes,.audio__depois{display:grid;gap:8px}
+@media(min-width:600px){.audio__botoes,.audio__depois{grid-template-columns:auto auto;justify-content:start}}
+.audio button{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--petroleo);border:2px solid var(--link);background:transparent;font-size:15px}
+.audio button .icon{width:20px;height:20px;flex:none}
+.audio button:hover{background:var(--aqua-suave);color:var(--petroleo-fundo);border-color:var(--link)}
+.audio .audio__primario{background:var(--petroleo);border-color:var(--petroleo);color:var(--branco)}
+.audio .audio__primario:hover{background:var(--link);border-color:var(--link);color:var(--branco)}
+.audio .audio__gravar.gravando{background:var(--erro);border-color:var(--erro);color:var(--branco)}
+.audio__estado{margin:10px 0 0;font-size:15px;font-weight:700;color:var(--link)}
+.audio__estado:empty{display:none}
+.audio__player{display:block;width:100%;margin:10px 0}
+.audio [hidden],details.bairro[hidden],.sem-bairro[hidden]{display:none!important}
+legend.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
 <header class="topo">
   <div class="topo__in">
     <img src="../assets/marca/logo-branca.svg" alt="Agnaldo Higienização" width="220" height="36">
-    <h1>Questionário para o site da Agnaldo Higienização</h1>
-    <p>Estas respostas completam as informações que hoje aparecem marcadas no site de prévia. Responda só o que souber; o que deixar em branco a gente conversa depois.</p>
-    <p>As respostas ficam guardadas neste aparelho enquanto você preenche, então dá para parar e continuar depois no mesmo navegador. No fim da página, envie tudo pelo WhatsApp ou baixe o arquivo.</p>
+    <h1>Questionário do site da Agnaldo Higienização</h1>
+    <p>São só as perguntas essenciais para colocar o site no ar. Responda o que souber: escrevendo, falando pelo microfone do teclado ou em áudio, que tem um botão em cada bloco.</p>
+    <p>As respostas ficam guardadas neste aparelho enquanto você preenche. No fim da página, envie tudo pelo WhatsApp.</p>
     <p class="progresso" id="progresso" aria-live="polite"></p>
   </div>
 </header>
@@ -68,198 +96,459 @@ button:hover{background:var(--aqua-suave);color:var(--petroleo-fundo);border-col
 <main class="conteudo">
 <form id="q" autocomplete="on" novalidate>
 
+<h2 class="parte">Parte 1. A empresa</h2>
+<p>Dados que aparecem no rodapé, no contato e na página Sobre.</p>
 <fieldset>
-  <legend>1. Empresa</legend>
-  <p class="intro">Dados que aparecem no rodapé, na página Sobre e nas políticas do site.</p>
-  <div class="q"><label for="q-nome">O nome que o cliente vê é "Agnaldo Higienização"?</label><span class="dica">Se o nome no Google e no Instagram for diferente, escreva aqui.</span><input type="text" id="q-nome" name="Nome da marca"></div>
-  <div class="q"><label for="q-razao">Razão social</label><input type="text" id="q-razao" name="Razão social"></div>
-  <div class="q"><label for="q-cnpj">CNPJ</label><input type="text" id="q-cnpj" name="CNPJ" inputmode="numeric"></div>
-  <div class="q"><label for="q-dono">Nome do responsável e cargo</label><span class="dica">Ex.: Agnaldo da Silva, proprietário.</span><input type="text" id="q-dono" name="Responsável e cargo"></div>
-  <div class="q"><label for="q-ano">Em que ano a empresa começou?</label><input type="text" id="q-ano" name="Ano de início" inputmode="numeric"></div>
-  <div class="q"><label for="q-hist">Conte a história da empresa em poucas linhas</label><span class="dica">Como começou, quem trabalha, o que mudou de lá para cá.</span><textarea id="q-hist" name="História da empresa"></textarea></div>
-</fieldset>
-
-<fieldset>
-  <legend>2. Contato e endereço</legend>
-  <p class="intro">Aparecem no topo do site, nos botões de WhatsApp e no Google.</p>
-  <div class="q"><label for="q-wa">Número do WhatsApp que recebe os pedidos</label><input type="tel" id="q-wa" name="WhatsApp" inputmode="tel"></div>
-  <div class="q"><label for="q-tel">Telefone fixo, se tiver</label><input type="tel" id="q-tel" name="Telefone fixo" inputmode="tel"></div>
-  <div class="q"><label for="q-email">E-mail que recebe os pedidos do formulário do site</label><input type="email" id="q-email" name="E-mail dos pedidos"></div>
-  <div class="q"><label for="q-email2">E-mail que pode aparecer no site</label><span class="dica">Pode ser o mesmo. Ele também é o contato para assuntos de dados pessoais (LGPD).</span><input type="email" id="q-email2" name="E-mail público"></div>
-  <div class="q"><label for="q-end">Endereço completo da sede (rua, número, bairro, CEP)</label><input type="text" id="q-end" name="Endereço da sede"></div>
-  <div class="q"><span class="rot" id="r-loja">O cliente pode ir até o endereço?</span>
-    <div class="ops ops--2" role="radiogroup" aria-labelledby="r-loja">
-      <label class="op"><input type="radio" name="Recebe clientes no endereço" value="Sim, é aberto ao público"><span>Sim, é aberto ao público</span></label>
-      <label class="op"><input type="radio" name="Recebe clientes no endereço" value="Não, atendo só na casa do cliente"><span>Não, atendo só na casa do cliente</span></label>
-    </div></div>
-  <div class="q"><label for="q-hor">Dias e horários de atendimento</label><span class="dica">Ex.: segunda a sexta, 8h às 18h; sábado, 8h às 12h.</span><input type="text" id="q-hor" name="Horário de atendimento"></div>
-  <div class="q"><label for="q-ig">Instagram e outras redes</label><input type="text" id="q-ig" name="Redes sociais"></div>
-  <div class="q"><label for="q-gmb">Link do perfil no Google (Google Meu Negócio), se tiver</label><input type="url" id="q-gmb" name="Perfil no Google"></div>
-  <div class="q"><label for="q-dom">Já tem um endereço de site (domínio)? Qual?</label><span class="dica">Se ainda não tiver, escreva um ou dois nomes que gostaria.</span><input type="text" id="q-dom" name="Domínio"></div>
-</fieldset>
-
-<fieldset>
-  <legend>3. Serviços</legend>
-  <p class="intro">Marque tudo o que a empresa faz hoje. O site tem uma página para cada um dos oito primeiros.</p>
-  <div class="q"><span class="rot" id="r-serv">Serviços que a empresa faz</span>
-    <div class="ops ops--2" role="group" aria-labelledby="r-serv">
-      <label class="op"><input type="checkbox" name="Serviços" value="Sofá"><span>Sofá</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Tapetes"><span>Tapetes</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Cortinas"><span>Cortinas</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Colchão"><span>Colchão</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Poltrona"><span>Poltrona</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Cadeiras"><span>Cadeiras</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Persianas"><span>Persianas</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Carpete"><span>Carpete</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Impermeabilização de estofados"><span>Impermeabilização de estofados</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Bancos de carro"><span>Bancos de carro</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Edredom"><span>Edredom</span></label>
-      <label class="op"><input type="checkbox" name="Serviços" value="Colchão de berço e carrinho de bebê"><span>Colchão de berço e carrinho de bebê</span></label>
-    </div></div>
-  <div class="q"><label for="q-serv-outros">Outros serviços que não estão na lista</label><input type="text" id="q-serv-outros" name="Outros serviços"></div>
-  <div class="q"><label for="q-serv-top">Quais são os três serviços que mais vendem?</label><input type="text" id="q-serv-top" name="Serviços que mais vendem"></div>
-</fieldset>
-
-<fieldset>
-  <legend>4. Como é o atendimento</legend>
-  <p class="intro">O site explica ao cliente o que acontece no dia. Marque o que vale para vocês.</p>
-  <div class="q"><span class="rot" id="r-atend">Como cada peça é atendida</span>
-    <div class="ops" role="group" aria-labelledby="r-atend">
-      <label class="op"><input type="checkbox" name="Atendimento" value="Sofá, poltrona, colchão e cadeiras são limpos na casa do cliente"><span>Sofá, poltrona, colchão e cadeiras são limpos na casa do cliente</span></label>
-      <label class="op"><input type="checkbox" name="Atendimento" value="Tapete é retirado, lavado e devolvido"><span>Tapete é retirado, lavado e devolvido</span></label>
-      <label class="op"><input type="checkbox" name="Atendimento" value="Tapete também pode ser limpo na casa do cliente"><span>Tapete também pode ser limpo na casa do cliente</span></label>
-      <label class="op"><input type="checkbox" name="Atendimento" value="Cortinas: a equipe tira e recoloca"><span>Cortinas: a equipe tira e recoloca</span></label>
-      <label class="op"><input type="checkbox" name="Atendimento" value="Persianas: a equipe tira e recoloca"><span>Persianas: a equipe tira e recoloca</span></label>
-      <label class="op"><input type="checkbox" name="Atendimento" value="Atende várias peças no mesmo dia"><span>Atende várias peças no mesmo dia</span></label>
-    </div></div>
-  <div class="q"><label for="q-atend-obs">Algo mais sobre o atendimento</label><span class="dica">Ex.: quem afasta os móveis, se precisa de tomada ou de água, atendimento em prédio.</span><textarea id="q-atend-obs" name="Observações do atendimento"></textarea></div>
-</fieldset>
-
-<fieldset>
-  <legend>5. Cidades e bairros</legend>
-  <p class="intro">O site tem páginas para os bairros abaixo. Confirme se atendem e diga os bairros onde mais trabalham.</p>
-  <div class="q"><span class="rot" id="r-cid">Atendem a cidade inteira?</span>
-    <div class="ops ops--2" role="group" aria-labelledby="r-cid">
-      <label class="op"><input type="checkbox" name="Cidade inteira" value="Cuiabá inteira"><span>Cuiabá inteira</span></label>
-      <label class="op"><input type="checkbox" name="Cidade inteira" value="Várzea Grande inteira"><span>Várzea Grande inteira</span></label>
-    </div></div>
-  <div class="q"><span class="rot" id="r-bairros">Bairros que já estão no site</span>
-    <div class="ops ops--2" role="group" aria-labelledby="r-bairros">
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Jardim das Américas (Cuiabá)"><span>Jardim das Américas (Cuiabá)</span></label>
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Duque de Caxias (Cuiabá)"><span>Duque de Caxias (Cuiabá)</span></label>
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Goiabeiras (Cuiabá)"><span>Goiabeiras (Cuiabá)</span></label>
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Santa Rosa (Cuiabá)"><span>Santa Rosa (Cuiabá)</span></label>
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Bosque da Saúde (Cuiabá)"><span>Bosque da Saúde (Cuiabá)</span></label>
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Jardim Itália (Cuiabá)"><span>Jardim Itália (Cuiabá)</span></label>
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Cristo Rei (Várzea Grande)"><span>Cristo Rei (Várzea Grande)</span></label>
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Jardim Glória (Várzea Grande)"><span>Jardim Glória (Várzea Grande)</span></label>
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Parque do Lago (Várzea Grande)"><span>Parque do Lago (Várzea Grande)</span></label>
-      <label class="op"><input type="checkbox" name="Bairros confirmados" value="Costa Verde (Várzea Grande)"><span>Costa Verde (Várzea Grande)</span></label>
-    </div></div>
-  <div class="q"><label for="q-bairros-top">Bairros onde vocês mais atendem (pode citar outros)</label><textarea id="q-bairros-top" name="Bairros mais atendidos"></textarea></div>
-  <div class="q"><label for="q-outras-cid">Atendem outras cidades? Quais?</label><input type="text" id="q-outras-cid" name="Outras cidades"></div>
-</fieldset>
-
-<fieldset>
-  <legend>6. Orçamento, preço e pagamento</legend>
-  <div class="q"><span class="rot" id="r-orc">Como o cliente recebe o orçamento?</span>
-    <div class="ops" role="group" aria-labelledby="r-orc">
-      <label class="op"><input type="checkbox" name="Orçamento" value="Por fotos no WhatsApp"><span>Por fotos no WhatsApp</span></label>
-      <label class="op"><input type="checkbox" name="Orçamento" value="Com visita antes do serviço"><span>Com visita antes do serviço</span></label>
-      <label class="op"><input type="checkbox" name="Orçamento" value="O valor passado por foto é o mesmo cobrado no dia"><span>O valor passado por foto é o mesmo cobrado no dia</span></label>
-    </div></div>
-  <div class="q"><label for="q-calc">Como o preço é calculado em cada peça?</label><span class="dica">Ex.: sofá por número de lugares; tapete por metro quadrado; cortina por largura e altura.</span><textarea id="q-calc" name="Cálculo do preço"></textarea></div>
-  <div class="q"><label for="q-precos">Podemos mostrar preços "a partir de" no site? Se sim, quais?</label><textarea id="q-precos" name="Preços de referência"></textarea></div>
-  <div class="q"><label for="q-desloc">Cobram deslocamento ou taxa mínima? Em quais casos?</label><input type="text" id="q-desloc" name="Deslocamento e taxa mínima"></div>
-  <div class="q"><span class="rot" id="r-pag">Formas de pagamento</span>
-    <div class="ops ops--2" role="group" aria-labelledby="r-pag">
-      <label class="op"><input type="checkbox" name="Pagamento" value="Pix"><span>Pix</span></label>
-      <label class="op"><input type="checkbox" name="Pagamento" value="Dinheiro"><span>Dinheiro</span></label>
-      <label class="op"><input type="checkbox" name="Pagamento" value="Cartão de débito"><span>Cartão de débito</span></label>
-      <label class="op"><input type="checkbox" name="Pagamento" value="Cartão de crédito"><span>Cartão de crédito</span></label>
-      <label class="op"><input type="checkbox" name="Pagamento" value="Parcelado no cartão"><span>Parcelado no cartão</span></label>
-      <label class="op"><input type="checkbox" name="Pagamento" value="Emite nota fiscal"><span>Emite nota fiscal</span></label>
-    </div></div>
-</fieldset>
-
-<fieldset>
-  <legend>7. Prazos</legend>
-  <p class="intro">Uma média já ajuda. Se depender do tecido ou do tempo, explique.</p>
-  <div class="q"><label for="q-p-sofa">Quanto tempo leva a limpeza de um sofá de 3 lugares?</label><input type="text" id="q-p-sofa" name="Duração da limpeza do sofá"></div>
-  <div class="q"><label for="q-p-sec">Em quanto tempo o sofá fica seco para usar?</label><input type="text" id="q-p-sec" name="Secagem do sofá"></div>
-  <div class="q"><label for="q-p-tap">Em quantos dias o tapete volta para casa?</label><input type="text" id="q-p-tap" name="Prazo do tapete"></div>
-  <div class="q"><label for="q-p-cort">Em quantos dias as cortinas voltam para a janela?</label><input type="text" id="q-p-cort" name="Prazo das cortinas"></div>
-  <div class="q"><label for="q-p-agenda">Com quantos dias de antecedência costuma ter vaga na agenda?</label><input type="text" id="q-p-agenda" name="Antecedência da agenda"></div>
-</fieldset>
-
-<fieldset>
-  <legend>8. Como o serviço é feito</legend>
-  <p class="intro">O cliente quer saber o que vai acontecer com a peça dele. Escreva do seu jeito.</p>
-  <div class="q"><label for="q-passo">Passo a passo da limpeza de um sofá, do começo ao fim</label><textarea id="q-passo" name="Passo a passo do sofá"></textarea></div>
-  <div class="q"><label for="q-tapete">E do tapete, como é?</label><textarea id="q-tapete" name="Passo a passo do tapete"></textarea></div>
-  <div class="q"><label for="q-equip">Equipamentos e produtos usados</label><span class="dica">Ex.: extratora, aspirador, marca dos produtos.</span><textarea id="q-equip" name="Equipamentos e produtos"></textarea></div>
-  <div class="q"><label for="q-bebe">Os produtos podem ser usados em casa com bebê, pet ou pessoa com rinite? Precisa de algum cuidado?</label><textarea id="q-bebe" name="Bebê, pet e alergia"></textarea></div>
-</fieldset>
-
-<fieldset>
-  <legend>9. Materiais e peças</legend>
-  <p class="intro">Diga se a empresa faz, não faz ou se depende de avaliação.</p>
-  <div class="tabela">
-    <div class="linha"><span id="m1">Sofá de couro natural</span><select name="Material: couro natural" aria-labelledby="m1"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m2">Couro sintético</span><select name="Material: couro sintético" aria-labelledby="m2"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m3">Suede e veludo</span><select name="Material: suede e veludo" aria-labelledby="m3"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m4">Linho</span><select name="Material: linho" aria-labelledby="m4"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m5">Sofá retrátil e reclinável elétrico</span><select name="Peça: retrátil e reclinável elétrico" aria-labelledby="m5"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m6">Tapete persa ou feito à mão</span><select name="Peça: tapete persa ou feito à mão" aria-labelledby="m6"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m7">Tapete de sisal, juta ou fibra natural</span><select name="Peça: tapete de fibra natural" aria-labelledby="m7"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m8">Tapete de lã</span><select name="Peça: tapete de lã" aria-labelledby="m8"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m9">Cortina blackout</span><select name="Peça: cortina blackout" aria-labelledby="m9"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m10">Persiana de madeira</span><select name="Peça: persiana de madeira" aria-labelledby="m10"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m11">Persiana motorizada</span><select name="Peça: persiana motorizada" aria-labelledby="m11"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
-    <div class="linha"><span id="m12">Almofadas, puff e cabeceira de cama</span><select name="Peça: almofadas, puff e cabeceira" aria-labelledby="m12"><option value="">Escolha</option><option>Faz</option><option>Não faz</option><option>Depende de avaliação</option></select></div>
+  <legend class="sr">A empresa</legend>
+  <div class="audio" data-arquivo="parte-1-empresa" data-titulo="Parte 1. A empresa">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
   </div>
-  <div class="q dep"><label for="q-naofaz">O que a empresa não faz ou não garante?</label><span class="dica">Ex.: mancha antiga de tinta, tecido rasgado, desbotamento de sol.</span><textarea id="q-naofaz" name="O que não faz"></textarea></div>
-  <div class="q"><label for="q-garantia">Se o cliente não ficar satisfeito, o que acontece?</label><span class="dica">Ex.: volta para refazer o ponto em até 7 dias.</span><textarea id="q-garantia" name="Garantia ou revisão"></textarea></div>
+  <div class="q"><label for="c01">O nome que o cliente vê é "Agnaldo Higienização"?</label><span class="dica">Se no Google ou no Instagram o nome for outro, escreva aqui.</span><input type="text" id="c01" name="C-01 O nome que o cliente vê é &quot;Agnaldo Higienização&quot;?"></div>
+  <div class="q"><label for="c02">Razão social e CNPJ</label><input type="text" id="c02" name="C-02 Razão social e CNPJ"></div>
+  <div class="q"><label for="c04">Endereço da base de onde a equipe sai (rua, número, bairro). O cliente pode ir até lá?</label><input type="text" id="c04" name="C-04 Endereço da base de onde a equipe sai (rua, número, bairro). O cliente pode ir até lá?"></div>
+  <div class="q"><label for="c09">WhatsApp que recebe os pedidos</label><input type="text" id="c09" name="C-09 WhatsApp que recebe os pedidos"></div>
+  <div class="q"><label for="c10">E-mail que recebe os pedidos do site</label><input type="text" id="c10" name="C-10 E-mail que recebe os pedidos do site"></div>
+  <div class="q"><label for="c12">Dias e horários de atendimento</label><span class="dica">Ex.: segunda a sexta, 8h às 18h; sábado, 8h às 12h.</span><input type="text" id="c12" name="C-12 Dias e horários de atendimento"></div>
+  <div class="q"><label for="c21">Nome e cargo do responsável pela empresa</label><span class="dica">Aparece na página Sobre.</span><input type="text" id="c21" name="C-21 Nome e cargo do responsável pela empresa"></div>
+  <div class="q"><span class="rot" id="r-c27">A empresa tem logo?</span>
+    <div class="ops ops--2" role="radiogroup" aria-labelledby="r-c27">
+      <label class="op"><input type="radio" name="C-27 A empresa tem logo?" value="Sim, vou mandar o arquivo"><span>Sim, vou mandar o arquivo</span></label>
+      <label class="op"><input type="radio" name="C-27 A empresa tem logo?" value="Não, quero uma proposta"><span>Não, quero uma proposta</span></label>
+    </div></div>
+  <div class="q"><span class="rot" id="r-c28">Autoriza usar no site as fotos e os vídeos do Instagram da empresa?</span>
+    <div class="ops ops--2" role="radiogroup" aria-labelledby="r-c28">
+      <label class="op"><input type="radio" name="C-28 Autoriza usar no site as fotos e os vídeos do Instagram da empresa?" value="Sim, autorizo"><span>Sim, autorizo</span></label>
+      <label class="op"><input type="radio" name="C-28 Autoriza usar no site as fotos e os vídeos do Instagram da empresa?" value="Não autorizo"><span>Não autorizo</span></label>
+    </div></div>
 </fieldset>
 
+<h2 class="parte">Parte 2. Serviços e atendimento</h2>
+<p>O que vocês fazem e como funciona o atendimento.</p>
 <fieldset>
-  <legend>10. Empresas</legend>
-  <div class="q"><span class="rot" id="r-emp">Atendem empresas (escritórios, clínicas, escolas, hotéis)?</span>
-    <div class="ops ops--2" role="radiogroup" aria-labelledby="r-emp">
-      <label class="op"><input type="radio" name="Atende empresas" value="Sim"><span>Sim</span></label>
-      <label class="op"><input type="radio" name="Atende empresas" value="Não"><span>Não</span></label>
+  <legend class="sr">Serviços e atendimento</legend>
+  <div class="audio" data-arquivo="parte-2-servicos" data-titulo="Parte 2. Serviços e atendimento">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><span class="rot" id="r-c03">Quais serviços vocês fazem?</span><span class="dica">Marque todos. Se fizer outro serviço, como conserto ou instalação de cortina e persiana, escreva na próxima pergunta.</span>
+    <div class="ops ops--2" role="group" aria-labelledby="r-c03">
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Limpeza de sofá"><span>Limpeza de sofá</span></label>
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Limpeza de colchão"><span>Limpeza de colchão</span></label>
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Limpeza de poltrona"><span>Limpeza de poltrona</span></label>
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Limpeza de cadeiras"><span>Limpeza de cadeiras</span></label>
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Limpeza de tapetes"><span>Limpeza de tapetes</span></label>
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Limpeza de cortinas"><span>Limpeza de cortinas</span></label>
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Limpeza de persianas"><span>Limpeza de persianas</span></label>
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Limpeza de carpete"><span>Limpeza de carpete</span></label>
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Impermeabilização"><span>Impermeabilização</span></label>
+      <label class="op"><input type="checkbox" name="C-03 Quais serviços vocês fazem?" value="Atendimento a empresas"><span>Atendimento a empresas</span></label>
     </div></div>
-  <div class="q"><label for="q-emp">Se sim: que tipo de empresa, se atendem fora do horário comercial e se fazem contrato mensal</label><textarea id="q-emp" name="Detalhes do atendimento a empresas"></textarea></div>
+  <div class="q"><label for="c03b">Outros serviços que vocês fazem</label><input type="text" id="c03b" name="C-03 Outros serviços que vocês fazem"></div>
+  <div class="q"><span class="rot" id="r-c19">No site, vocês preferem mostrar preço ou só orçamento?</span><span class="dica">Se escolher mostrar preço, escreva os valores no fim, em Observações.</span>
+    <div class="ops ops--2" role="radiogroup" aria-labelledby="r-c19">
+      <label class="op"><input type="radio" name="C-19 No site, vocês preferem mostrar preço ou só orçamento?" value="Mostrar preço a partir de"><span>Mostrar preço a partir de</span></label>
+      <label class="op"><input type="radio" name="C-19 No site, vocês preferem mostrar preço ou só orçamento?" value="Só orçamento pelo WhatsApp"><span>Só orçamento pelo WhatsApp</span></label>
+    </div></div>
+  <div class="q"><label for="c05">Cobram taxa de deslocamento? E como funciona a retirada e a entrega de tapete e cortina (quem desmonta, em quantos dias volta)?</label><textarea id="c05" name="C-05 Cobram taxa de deslocamento? E como funciona a retirada e a entrega de tapete e cortina (quem desmonta, em quantos dias volta)?"></textarea></div>
+  <div class="q"><label for="c18">Quanto tempo o sofá demora para secar, mais ou menos, na seca e nas chuvas?</label><input type="text" id="c18" name="C-18 Quanto tempo o sofá demora para secar, mais ou menos, na seca e nas chuvas?"></div>
+  <div class="q"><label for="c33">Quais tecidos e peças delicadas vocês limpam (linho, veludo, couro, tapete persa)? Algum vocês recusam?</label><textarea id="c33" name="C-33 Quais tecidos e peças delicadas vocês limpam (linho, veludo, couro, tapete persa)? Algum vocês recusam?"></textarea></div>
+  <div class="q"><label for="obs">Observações</label><span class="dica">Valores, se quiser mostrar preço, ou qualquer coisa que queira mudar no site de prévia.</span><textarea id="obs" name="Observações"></textarea></div>
 </fieldset>
 
+<h2 class="parte">Parte 3. Bairros onde vocês atendem</h2>
+<p>Marque onde vocês mais atendem. Para cada bairro marcado abrem 4 perguntas rápidas.</p>
 <fieldset>
-  <legend>11. Provas e diferenciais</legend>
-  <p class="intro">O site só mostra números e depoimentos reais. Se não tiver, deixe em branco.</p>
-  <div class="q"><label for="q-clientes">Quantos clientes já atenderam, mais ou menos?</label><input type="text" id="q-clientes" name="Clientes atendidos"></div>
-  <div class="q"><label for="q-nota">Nota e número de avaliações no Google</label><input type="text" id="q-nota" name="Avaliações no Google"></div>
-  <div class="q"><label for="q-dif">Por que o cliente escolhe vocês e não outra empresa?</label><span class="dica">Três motivos concretos, por exemplo: o dono vai em todo serviço, orçamento na hora, atendimento no sábado.</span><textarea id="q-dif" name="Diferenciais"></textarea></div>
-  <div class="q"><label for="q-dep">Depoimentos de clientes que autorizaram publicar</label><span class="dica">Nome, bairro e o que a pessoa disse. Pode colar prints pelo WhatsApp depois.</span><textarea id="q-dep" name="Depoimentos"></textarea></div>
-</fieldset>
-
-<fieldset>
-  <legend>12. Fotos, vídeos e logo</legend>
-  <div class="q"><span class="rot" id="r-fotos">Autoriza usar no site as fotos e os vídeos do Instagram da empresa?</span>
-    <div class="ops ops--2" role="radiogroup" aria-labelledby="r-fotos">
-      <label class="op"><input type="radio" name="Autoriza fotos do Instagram" value="Sim, autorizo"><span>Sim, autorizo</span></label>
-      <label class="op"><input type="radio" name="Autoriza fotos do Instagram" value="Não autorizo"><span>Não autorizo</span></label>
+  <legend class="sr">Bairros e condomínios</legend>
+  <div class="q"><span class="rot" id="r-bairros">Onde vocês mais atendem?</span><span class="dica">Marque todos os que atendem com frequência. Se faltar algum, marque "Outro bairro ou condomínio" e escreva o nome.</span>
+    <div class="ops ops--2" role="group" aria-labelledby="r-bairros">
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Jardim das Américas (Cuiabá)" data-bairro="jardim-das-americas"><span>Jardim das Américas <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Duque de Caxias (Cuiabá)" data-bairro="duque-de-caxias"><span>Duque de Caxias <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Goiabeiras (Cuiabá)" data-bairro="goiabeiras"><span>Goiabeiras <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Santa Rosa (Cuiabá)" data-bairro="santa-rosa"><span>Santa Rosa <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Bosque da Saúde (Cuiabá)" data-bairro="bosque-da-saude"><span>Bosque da Saúde <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Jardim Itália (Cuiabá)" data-bairro="jardim-italia"><span>Jardim Itália <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Cristo Rei (Várzea Grande)" data-bairro="cristo-rei"><span>Cristo Rei <small>(Várzea Grande)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Jardim Glória (Várzea Grande)" data-bairro="jardim-gloria"><span>Jardim Glória <small>(Várzea Grande)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Parque do Lago (Várzea Grande)" data-bairro="parque-do-lago"><span>Parque do Lago <small>(Várzea Grande)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Costa Verde (Várzea Grande)" data-bairro="costa-verde"><span>Costa Verde <small>(Várzea Grande)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Condomínio Belvedere 2 (Cuiabá)" data-bairro="belvedere-2"><span>Condomínio Belvedere 2 <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Condomínio Villagio do Bosque (Cuiabá)" data-bairro="villagio-do-bosque"><span>Condomínio Villagio do Bosque <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Brasil Beach Home Resort (Cuiabá)" data-bairro="brasil-beach"><span>Brasil Beach Home Resort <small>(Cuiabá)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Outro bairro ou condomínio 1" data-bairro="outro-1"><span>Outro bairro ou condomínio 1 <small>(escrever o nome)</small></span></label>
+      <label class="op"><input type="checkbox" name="C-06/C-07 Bairros e condomínios onde mais atendem" value="Outro bairro ou condomínio 2" data-bairro="outro-2"><span>Outro bairro ou condomínio 2 <small>(escrever o nome)</small></span></label>
     </div></div>
-  <div class="q"><span class="rot" id="r-logo">A empresa tem logo?</span>
-    <div class="ops ops--2" role="radiogroup" aria-labelledby="r-logo">
-      <label class="op"><input type="radio" name="Tem logo" value="Sim, vou enviar o arquivo"><span>Sim, vou enviar o arquivo</span></label>
-      <label class="op"><input type="radio" name="Tem logo" value="Não, quero uma proposta"><span>Não, quero uma proposta</span></label>
-    </div></div>
-  <div class="q"><label for="q-obs">Algo que viu na prévia do site e quer mudar?</label><textarea id="q-obs" name="Comentários sobre a prévia"></textarea></div>
-  <p class="intro">Fotos de antes e depois, vídeos do serviço, fotos da equipe e o arquivo da logo vão melhor pelo WhatsApp, junto com as respostas.</p>
 </fieldset>
+<p class="sem-bairro" id="sem-bairro">Marque acima os bairros onde vocês atendem para abrir as perguntas de cada um.</p>
+<details class="bairro" data-bloco="jardim-das-americas" hidden>
+  <summary><span>Jardim das Américas <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Jardim das Américas (Cuiabá)</legend>
+  <div class="audio" data-arquivo="bairro-jardim-das-americas" data-titulo="Bairro Jardim das Américas (Cuiabá)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="jardim-das-americas-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="jardim-das-americas-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="jardim-das-americas-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="jardim-das-americas-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="jardim-das-americas-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="jardim-das-americas-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="jardim-das-americas-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="jardim-das-americas-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="duque-de-caxias" hidden>
+  <summary><span>Duque de Caxias <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Duque de Caxias (Cuiabá)</legend>
+  <div class="audio" data-arquivo="bairro-duque-de-caxias" data-titulo="Bairro Duque de Caxias (Cuiabá)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="duque-de-caxias-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="duque-de-caxias-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="duque-de-caxias-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="duque-de-caxias-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="duque-de-caxias-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="duque-de-caxias-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="duque-de-caxias-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="duque-de-caxias-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="goiabeiras" hidden>
+  <summary><span>Goiabeiras <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Goiabeiras (Cuiabá)</legend>
+  <div class="audio" data-arquivo="bairro-goiabeiras" data-titulo="Bairro Goiabeiras (Cuiabá)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="goiabeiras-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="goiabeiras-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="goiabeiras-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="goiabeiras-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="goiabeiras-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="goiabeiras-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="goiabeiras-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="goiabeiras-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="santa-rosa" hidden>
+  <summary><span>Santa Rosa <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Santa Rosa (Cuiabá)</legend>
+  <div class="audio" data-arquivo="bairro-santa-rosa" data-titulo="Bairro Santa Rosa (Cuiabá)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="santa-rosa-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="santa-rosa-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="santa-rosa-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="santa-rosa-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="santa-rosa-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="santa-rosa-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="santa-rosa-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="santa-rosa-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="bosque-da-saude" hidden>
+  <summary><span>Bosque da Saúde <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Bosque da Saúde (Cuiabá)</legend>
+  <div class="audio" data-arquivo="bairro-bosque-da-saude" data-titulo="Bairro Bosque da Saúde (Cuiabá)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="bosque-da-saude-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="bosque-da-saude-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="bosque-da-saude-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="bosque-da-saude-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="bosque-da-saude-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="bosque-da-saude-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="bosque-da-saude-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="bosque-da-saude-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="jardim-italia" hidden>
+  <summary><span>Jardim Itália <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Jardim Itália (Cuiabá)</legend>
+  <div class="audio" data-arquivo="bairro-jardim-italia" data-titulo="Bairro Jardim Itália (Cuiabá)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="jardim-italia-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="jardim-italia-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="jardim-italia-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="jardim-italia-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="jardim-italia-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="jardim-italia-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="jardim-italia-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="jardim-italia-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="cristo-rei" hidden>
+  <summary><span>Cristo Rei <small>Várzea Grande</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Cristo Rei (Várzea Grande)</legend>
+  <div class="audio" data-arquivo="bairro-cristo-rei" data-titulo="Bairro Cristo Rei (Várzea Grande)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="cristo-rei-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="cristo-rei-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="cristo-rei-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="cristo-rei-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="cristo-rei-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="cristo-rei-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="cristo-rei-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="cristo-rei-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="jardim-gloria" hidden>
+  <summary><span>Jardim Glória <small>Várzea Grande</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Jardim Glória (Várzea Grande)</legend>
+  <div class="audio" data-arquivo="bairro-jardim-gloria" data-titulo="Bairro Jardim Glória (Várzea Grande)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="jardim-gloria-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="jardim-gloria-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="jardim-gloria-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="jardim-gloria-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="jardim-gloria-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="jardim-gloria-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="jardim-gloria-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="jardim-gloria-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="parque-do-lago" hidden>
+  <summary><span>Parque do Lago <small>Várzea Grande</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Parque do Lago (Várzea Grande)</legend>
+  <div class="audio" data-arquivo="bairro-parque-do-lago" data-titulo="Bairro Parque do Lago (Várzea Grande)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="parque-do-lago-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="parque-do-lago-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="parque-do-lago-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="parque-do-lago-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="parque-do-lago-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="parque-do-lago-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="parque-do-lago-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="parque-do-lago-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="costa-verde" hidden>
+  <summary><span>Costa Verde <small>Várzea Grande</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Costa Verde (Várzea Grande)</legend>
+  <div class="audio" data-arquivo="bairro-costa-verde" data-titulo="Bairro Costa Verde (Várzea Grande)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="costa-verde-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="costa-verde-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="costa-verde-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="costa-verde-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="costa-verde-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="costa-verde-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="costa-verde-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="costa-verde-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="belvedere-2" hidden>
+  <summary><span>Condomínio Belvedere 2 <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Condomínio Belvedere 2 (Cuiabá)</legend>
+  <div class="audio" data-arquivo="bairro-belvedere-2" data-titulo="Bairro Condomínio Belvedere 2 (Cuiabá)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="belvedere-2-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="belvedere-2-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="belvedere-2-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="belvedere-2-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="belvedere-2-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="belvedere-2-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="belvedere-2-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="belvedere-2-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="villagio-do-bosque" hidden>
+  <summary><span>Condomínio Villagio do Bosque <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Condomínio Villagio do Bosque (Cuiabá)</legend>
+  <div class="audio" data-arquivo="bairro-villagio-do-bosque" data-titulo="Bairro Condomínio Villagio do Bosque (Cuiabá)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="villagio-do-bosque-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="villagio-do-bosque-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="villagio-do-bosque-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="villagio-do-bosque-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="villagio-do-bosque-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="villagio-do-bosque-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="villagio-do-bosque-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="villagio-do-bosque-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="brasil-beach" hidden>
+  <summary><span>Brasil Beach Home Resort <small>Cuiabá</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Brasil Beach Home Resort (Cuiabá)</legend>
+  <div class="audio" data-arquivo="bairro-brasil-beach" data-titulo="Bairro Brasil Beach Home Resort (Cuiabá)">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="brasil-beach-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="brasil-beach-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="brasil-beach-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="brasil-beach-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="brasil-beach-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="brasil-beach-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="brasil-beach-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="brasil-beach-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="outro-1" hidden>
+  <summary><span>Outro bairro ou condomínio 1 <small>escreva o nome</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Outro bairro ou condomínio 1</legend>
+  <div class="audio" data-arquivo="bairro-outro-1" data-titulo="Bairro Outro bairro ou condomínio 1">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="outro-1-nome">Nome do bairro ou condomínio e a cidade</label><input type="text" id="outro-1-nome" name="Nome do bairro Nome do bairro ou condomínio e a cidade"></div>
+  <div class="q"><label for="outro-1-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="outro-1-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="outro-1-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="outro-1-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="outro-1-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="outro-1-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="outro-1-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="outro-1-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
+<details class="bairro" data-bloco="outro-2" hidden>
+  <summary><span>Outro bairro ou condomínio 2 <small>escreva o nome</small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="chevron-down" class="seta"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <fieldset>
+  <legend>Bairro: Outro bairro ou condomínio 2</legend>
+  <div class="audio" data-arquivo="bairro-outro-2" data-titulo="Bairro Outro bairro ou condomínio 2">
+    <p class="audio__texto">Prefere falar? Responda as perguntas deste bloco em áudio.</p>
+    <div class="audio__botoes">
+      <button type="button" class="audio__wa audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="message-circle" class="icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Responder por mensagem de voz no WhatsApp</span></button>
+      <button type="button" class="audio__gravar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="mic" class="icon"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="audio__rot">Gravar aqui</span></button>
+    </div>
+    <p class="audio__estado" role="status" aria-live="polite"></p>
+    <audio class="audio__player" controls preload="none" hidden></audio>
+    <div class="audio__depois" hidden>
+      <button type="button" class="audio__enviar audio__primario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="send" class="icon"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Enviar áudio pelo WhatsApp</span></button>
+      <button type="button" class="audio__refazer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="rotate-ccw" class="icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Gravar de novo</span></button>
+    </div>
+  </div>
+  <div class="q"><label for="outro-2-nome">Nome do bairro ou condomínio e a cidade</label><input type="text" id="outro-2-nome" name="Nome do bairro Nome do bairro ou condomínio e a cidade"></div>
+  <div class="q"><label for="outro-2-b-01">Quanto tempo a equipe leva da base até este bairro, e por qual caminho?</label><span class="dica">Avenida, ponte, saída.</span><input type="text" id="outro-2-b-01" name="B-01 Quanto tempo a equipe leva da base até este bairro, e por qual caminho?"></div>
+  <div class="q"><label for="outro-2-b-03">Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?</label><span class="dica">Cadastro na portaria, horário para prestador, elevador de serviço. Sem nome de morador.</span><textarea id="outro-2-b-03" name="B-03 Quais condomínios ou prédios deste bairro vocês já atenderam? Podemos citar o nome? Tem alguma regra de portaria que vocês já conhecem?"></textarea></div>
+  <div class="q"><label for="outro-2-b-06">O que mais aparece nas peças deste bairro, e como são os imóveis?</label><span class="dica">Poeira, fuligem, mofo, pelo e xixi de pet; casa ou apartamento, padrão.</span><textarea id="outro-2-b-06" name="B-06 O que mais aparece nas peças deste bairro, e como são os imóveis?"></textarea></div>
+  <div class="q"><label for="outro-2-b-09">Conte um atendimento marcante neste bairro.</label><span class="dica">A peça, o problema, o que fizeram e o resultado, sem nome do cliente. Se tiver foto de antes e depois ou avaliação, mande pelo WhatsApp.</span><textarea id="outro-2-b-09" name="B-09 Conte um atendimento marcante neste bairro."></textarea></div>
+  </fieldset>
+</details>
 
 <section class="acoes" aria-labelledby="t-enviar">
   <h2 id="t-enviar">Enviar as respostas</h2>
-  <p>O botão do WhatsApp abre uma mensagem pronta com tudo o que você respondeu. Escolha a conversa de quem está fazendo o seu site e toque em enviar. Se a mensagem ficar grande demais, use "Copiar respostas" e cole na conversa.</p>
+  <p>O botão do WhatsApp abre uma mensagem pronta com tudo o que você escreveu. Escolha a conversa de quem está fazendo o seu site e toque em enviar. Se a mensagem ficar grande demais, use "Copiar respostas" e cole na conversa.</p>
   <div class="botoes">
     <button type="button" class="primario" id="b-wa">Enviar respostas pelo WhatsApp</button>
     <button type="button" id="b-copiar">Copiar respostas</button>
@@ -274,7 +563,7 @@ button:hover{background:var(--aqua-suave);color:var(--petroleo-fundo);border-col
 
 <script>
 (function () {
-  var CHAVE = "agnaldo-questionario-v1";
+  var CHAVE = "agnaldo-questionario-essencial-v1";
   var form = document.getElementById("q");
   var aviso = document.getElementById("aviso");
   var prog = document.getElementById("progresso");
@@ -300,8 +589,9 @@ button:hover{background:var(--aqua-suave);color:var(--petroleo-fundo);border-col
     });
   }
   function respostas() {
-    var linhas = ["Questionário do site - Agnaldo Higienização", ""];
+    var linhas = ["Questionário essencial - Agnaldo Higienização", ""];
     form.querySelectorAll("fieldset").forEach(function (fs) {
+      if (fs.closest("[hidden]")) return;
       var bloco = [];
       var vistos = {};
       fs.querySelectorAll("input, textarea, select").forEach(function (c) {
@@ -329,6 +619,7 @@ button:hover{background:var(--aqua-suave);color:var(--petroleo-fundo);border-col
   function progresso() {
     var total = 0, feitos = 0;
     form.querySelectorAll("fieldset").forEach(function (fs) {
+      if (fs.closest("[hidden]")) return;
       total++;
       var tem = false;
       fs.querySelectorAll("input, textarea, select").forEach(function (c) {
@@ -336,7 +627,7 @@ button:hover{background:var(--aqua-suave);color:var(--petroleo-fundo);border-col
       });
       if (tem) feitos++;
     });
-    prog.textContent = feitos + " de " + total + " partes com resposta";
+    prog.textContent = feitos + " de " + total + " blocos com resposta";
   }
   function avisar(t) { aviso.textContent = t; }
 
@@ -367,10 +658,107 @@ button:hover{background:var(--aqua-suave);color:var(--petroleo-fundo);border-col
     var blob = new Blob([respostas()], { type: "text/plain;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "respostas-agnaldo-higienizacao.txt";
+    a.download = "respostas-essenciais-agnaldo-higienizacao.txt";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     avisar("Arquivo baixado. Envie pelo WhatsApp junto com as fotos.");
+  });
+})();
+</script>
+<script>
+(function () {
+  // bairros: só aparecem os marcados na parte 3 (e os "outros", sempre)
+  function mostrar() {
+    var algum = false;
+    document.querySelectorAll("input[data-bairro]").forEach(function (cb) {
+      var bl = document.querySelector('details[data-bloco="' + cb.getAttribute("data-bairro") + '"]');
+      if (bl) { bl.hidden = !cb.checked; if (cb.checked) algum = true; }
+    });
+    var aviso = document.getElementById("sem-bairro");
+    if (aviso) aviso.hidden = algum;
+  }
+  document.addEventListener("change", function (e) { if (e.target.matches("input[data-bairro]")) mostrar(); });
+  mostrar();
+
+  function perguntas(fs) {
+    var lista = [];
+    fs.querySelectorAll(".q > label, .q > .rot").forEach(function (l, i) { lista.push((i + 1) + ". " + l.textContent.trim()); });
+    return lista.join("\n");
+  }
+  var podeGravar = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  document.querySelectorAll(".audio").forEach(function (bx) {
+    var fs = bx.closest("fieldset");
+    var titulo = bx.getAttribute("data-titulo");
+    var estado = bx.querySelector(".audio__estado");
+    var bGravar = bx.querySelector(".audio__gravar");
+    var rot = bx.querySelector(".audio__rot");
+    var player = bx.querySelector(".audio__player");
+    var depois = bx.querySelector(".audio__depois");
+    var rec = null, pedacos = [], blob = null, ext = "webm", inicio = 0, relogio = null;
+
+    bx.querySelector(".audio__wa").addEventListener("click", function () {
+      var extra = "";
+      var campoNome = fs.querySelector('[name="Nome do bairro"]');
+      if (campoNome && campoNome.value.trim()) extra = " (" + campoNome.value.trim() + ")";
+      var txt = "Respostas em áudio: " + titulo + extra + "\n\n" + perguntas(fs) + "\n\nVou responder em mensagens de voz logo abaixo.";
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+      estado.textContent = "Abrimos o WhatsApp com as perguntas. Envie para quem faz o seu site e responda segurando o microfone do WhatsApp.";
+    });
+
+    if (!podeGravar) { bGravar.hidden = true; return; }
+    function tempo() {
+      var s = Math.floor((Date.now() - inicio) / 1000);
+      return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+    }
+    bGravar.addEventListener("click", function () {
+      if (rec && rec.state === "recording") { rec.stop(); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        var tipo = MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : (MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "");
+        ext = tipo.indexOf("mp4") > -1 ? "m4a" : "webm";
+        rec = tipo ? new MediaRecorder(stream, { mimeType: tipo }) : new MediaRecorder(stream);
+        pedacos = [];
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) pedacos.push(e.data); };
+        rec.onstop = function () {
+          clearInterval(relogio);
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          blob = new Blob(pedacos, { type: rec.mimeType || tipo || "audio/webm" });
+          player.src = URL.createObjectURL(blob);
+          player.hidden = false;
+          depois.hidden = false;
+          bGravar.classList.remove("gravando");
+          rot.textContent = "Gravar aqui";
+          estado.textContent = "Áudio gravado (" + tempo() + "). Ouça e toque em enviar.";
+        };
+        rec.start();
+        inicio = Date.now();
+        bGravar.classList.add("gravando");
+        rot.textContent = "Parar gravação";
+        player.hidden = true;
+        depois.hidden = true;
+        estado.textContent = "Gravando 0:00. Responda as perguntas na ordem.";
+        relogio = setInterval(function () { estado.textContent = "Gravando " + tempo() + ". Responda as perguntas na ordem."; }, 1000);
+      }, function () {
+        estado.textContent = "O celular não liberou o microfone. Use o botão de mensagem de voz no WhatsApp ou o ditado do teclado.";
+      });
+    });
+    bx.querySelector(".audio__refazer").addEventListener("click", function () {
+      player.hidden = true; depois.hidden = true; blob = null; estado.textContent = ""; bGravar.click();
+    });
+    bx.querySelector(".audio__enviar").addEventListener("click", function () {
+      if (!blob) return;
+      var nome = bx.getAttribute("data-arquivo") + "." + ext;
+      var arq = new File([blob], nome, { type: blob.type });
+      if (navigator.canShare && navigator.canShare({ files: [arq] })) {
+        navigator.share({ files: [arq], title: titulo, text: "Respostas em áudio: " + titulo }).then(function () {
+          estado.textContent = "Áudio enviado.";
+        }, function () {});
+      } else {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = nome;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        estado.textContent = "Áudio salvo como " + nome + ". Envie o arquivo pelo WhatsApp.";
+      }
+    });
   });
 })();
 </script>
