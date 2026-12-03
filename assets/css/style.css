@@ -1654,3 +1654,9 @@ main .type-grid+p:not([class]){margin-top:32px}
 .ig-lista dt{font-weight:800;color:var(--text);font-size:1.0625rem}
 .ig-lista dd{margin:0;color:var(--text-body);max-width:72ch}
 @media (min-width:768px){.ig-lista>div{grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:baseline}}
+/* Fotos reais de atendimento por bairro (provas.json, chave fotos) */
+.provas-fotos{display:grid;gap:24px}
+@media (min-width:768px){.provas-fotos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prova-foto{margin:0}
+.prova-foto img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-lg);background:var(--mist,#EEF6F8)}
+.prova-foto figcaption{margin-top:10px;font-weight:600;color:var(--text)}
