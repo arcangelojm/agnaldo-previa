@@ -1660,3 +1660,19 @@ main .type-grid+p:not([class]){margin-top:32px}
 .prova-foto{margin:0}
 .prova-foto img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-lg);background:var(--mist,#EEF6F8)}
 .prova-foto figcaption{margin-top:10px;font-weight:600;color:var(--text)}
+/* D-18: grupo "Conserto e instalação" (4 itens em 2 x 2) no mega menu, nos painéis de cidade e no rodapé; D-19: rodapé sem a coluna Para empresa */
+.mega__col--reparo{grid-column:1/-1;margin-top:8px}
+.mega__col--reparo .mega__list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+@media (max-width:479px){.mega__col--reparo .mega__list{grid-template-columns:1fr}}
+@media (min-width:1024px){.mega__col--reparo{margin-top:12px}.mega__col--reparo .mega__list{column-gap:24px}}
+.cidade-painel__grupo-reparo{grid-column:1/-1}
+@media (min-width:600px){.cidade-painel .cidade-painel__grupo-reparo .hub-links{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+.rodape-titulo--sub{margin-top:20px}
+.footer-col--institucional{grid-column:1/-1}
+.footer-col--institucional ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+@media (min-width:601px) and (max-width:1023px){.footer-col--institucional ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .footer-grid{grid-template-columns:minmax(0,2.1fr) repeat(2,minmax(0,1fr))}
+  .footer-col--institucional{grid-column:auto}
+  .footer-col--institucional ul{grid-template-columns:1fr}
+}
